@@ -15,11 +15,14 @@ function applyTheme(isDarkMode) {
   document.documentElement.classList.toggle('dark', isDarkMode);
   localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
   themeToggleButton.textContent = isDarkMode ? 'Claro' : 'Oscuro';
+  themeToggleButton.setAttribute('aria-pressed', String(isDarkMode));
+  themeToggleButton.setAttribute('aria-label', isDarkMode ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
 }
 
 function loadSavedTheme() {
   const savedTheme = localStorage.getItem('theme');
-  const isDarkMode = savedTheme === 'dark';
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDarkMode = savedTheme ? savedTheme === 'dark' : prefersDark;
   applyTheme(isDarkMode);
 }
 
@@ -60,6 +63,8 @@ const formStatus = document.getElementById('formStatus');
 if (contactForm) {
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const submitButton = contactForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
     formStatus.textContent = 'Enviando…';
 
     try {
@@ -77,6 +82,8 @@ if (contactForm) {
       }
     } catch (error) {
       formStatus.textContent = 'No se pudo enviar el mensaje. Revisa tu conexión e intenta de nuevo.';
+    } finally {
+      submitButton.disabled = false;
     }
   });
 }

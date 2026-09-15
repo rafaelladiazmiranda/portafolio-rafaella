@@ -240,8 +240,8 @@ textarea:focus-visible{
 }
 
 .hero-avatar{
-  width: 132px;
-  height: 132px;
+  width: 150px;
+  height: 150px;
   margin: 0 auto 20px;
   border-radius: 50%;
   overflow: hidden;
@@ -262,7 +262,7 @@ textarea:focus-visible{
 }
 
 .hero-title{
-  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-size: clamp(2rem, 4.2vw, 3.15rem);
   line-height: 1.05;
   margin: 0 0 14px;
   font-weight: 800;
@@ -334,6 +334,10 @@ textarea:focus-visible{
 
 .cards-3{
   grid-template-columns: repeat(3, minmax(0,1fr));
+}
+
+.skills-grid{
+  grid-template-columns: repeat(2, minmax(0,1fr));
 }
 
 .projects-grid{
@@ -455,7 +459,8 @@ html.dark .form textarea{
 }
 
 @media (max-width: 900px){
-  .cards-3{
+  .cards-3,
+  .skills-grid{
     grid-template-columns: 1fr;
   }
 
@@ -496,8 +501,17 @@ html.dark .form textarea{
   }
 
   .hero-avatar{
-    width: 110px;
-    height: 110px;
+    width: 116px;
+    height: 116px;
+  }
+
+  .hero-title{
+    font-size: clamp(1.85rem, 9vw, 2.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .hero-subtitle{
+    font-size: .96rem;
   }
 
   .hero-cta{
@@ -507,4 +521,14 @@ html.dark .form textarea{
   .btn, .btn-outline{
     width:100%;
   }
+}
+
+
+/* Ajustes finales de legibilidad */
+.card h3, .hero-title{
+  text-wrap: balance;
+}
+
+.card p, .lead, .hero-subtitle{
+  text-wrap: pretty;
 }
