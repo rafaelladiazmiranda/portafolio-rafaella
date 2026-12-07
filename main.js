@@ -36,24 +36,98 @@ themeToggleButton.hidden = false;
 // ==============================
 const navToggleButton = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
+const navbar = navLinks.closest('.navbar');
+const mobileNav = window.matchMedia('(max-width: 900px)');
+const navigation = Array.from(navLinks.querySelectorAll('a'), link => ({
+  link,
+  section: document.getElementById(link.hash.slice(1))
+}));
 
-function closeNav() {
-  navLinks.classList.remove('open');
-  navToggleButton.setAttribute('aria-expanded', 'false');
-  navToggleButton.setAttribute('aria-label', 'Abrir menú');
+function setNavOpen(open) {
+  navLinks.classList.toggle('open', open);
+  navLinks.inert = mobileNav.matches && !open;
+  navToggleButton.setAttribute('aria-expanded', String(open));
+  navToggleButton.setAttribute('aria-label', open ? 'Cerrar men?' : 'Abrir men?');
 }
 
-function toggleNav() {
-  const isOpen = navLinks.classList.toggle('open');
-  navToggleButton.setAttribute('aria-expanded', String(isOpen));
-  navToggleButton.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
-}
-
-navToggleButton.addEventListener('click', toggleNav);
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', closeNav);
+navToggleButton.addEventListener('click', () => {
+  setNavOpen(navToggleButton.getAttribute('aria-expanded') !== 'true');
 });
+
+navbar.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navToggleButton.getAttribute('aria-expanded') === 'true') {
+    event.preventDefault();
+    navToggleButton.focus();
+    setNavOpen(false);
+  }
+});
+
+navbar.addEventListener('focusout', event => {
+  if (event.relatedTarget && !navbar.contains(event.relatedTarget)) {
+    setNavOpen(false);
+  }
+});
+
+mobileNav.addEventListener('change', () => {
+  if (mobileNav.matches && navLinks.contains(document.activeElement)) {
+    navToggleButton.focus();
+  }
+  setNavOpen(false);
+  if (!mobileNav.matches && document.activeElement === navToggleButton) {
+    navigation[0].link.focus();
+  }
+});
+
+navigation.forEach(({link, section}) => {
+  link.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    section.tabIndex = -1;
+    section.focus({ preventScroll: true });
+    setNavOpen(false);
+  });
+});
+
+setNavOpen(false);
 root.classList.add('nav-ready');
+
+// Follow the section directly below the sticky navigation.
+let currentLink;
+function updateActiveSection() {
+  const navBottom = navbar.getBoundingClientRect().bottom + 16;
+  const pageBottom = window.scrollY > 0 && root.scrollHeight - window.innerHeight - window.scrollY < 2;
+  let active = navigation[0];
+  for (const item of navigation) {
+    if (pageBottom || item.section.getBoundingClientRect().top <= navBottom) {
+      active = item;
+    } else {
+      break;
+    }
+  }
+
+  if (active.link !== currentLink) {
+    currentLink?.removeAttribute('aria-current');
+    active.link.setAttribute('aria-current', 'location');
+    currentLink = active.link;
+  }
+}
+
+let activeSectionFrame;
+function scheduleActiveSection() {
+  if (!activeSectionFrame) {
+    activeSectionFrame = requestAnimationFrame(() => {
+      activeSectionFrame = null;
+      updateActiveSection();
+    });
+  }
+}
+
+window.addEventListener('scroll', scheduleActiveSection, { passive: true });
+window.addEventListener('resize', scheduleActiveSection);
+window.addEventListener('pageshow', scheduleActiveSection);
+window.addEventListener('hashchange', scheduleActiveSection);
+updateActiveSection();
 
 // ==============================
 // Formulario de contacto (envío AJAX a Formspree)
