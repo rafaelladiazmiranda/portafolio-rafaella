@@ -681,13 +681,190 @@ main > section[tabindex]:focus-visible{ outline-offset: -3px; }
 }
 
 .projects-grid{
-  grid-template-columns: repeat(2, minmax(0,1fr));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+  margin-top: 1.5rem;
 }
 
-@media (max-width: 800px){
-  .projects-grid{
-    grid-template-columns: 1fr;
-  }
+.project-card{
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+.project-visual{
+  --project-glow: color-mix(in srgb, var(--primary) 16%, transparent);
+
+  display: grid;
+  place-items: center;
+  min-height: clamp(7rem, 16vw, 10rem);
+  border-radius: calc(.875rem - 1px) calc(.875rem - 1px) 0 0;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+  color: var(--emphasis);
+  background: var(--bg-soft);
+  background-image:
+    radial-gradient(ellipse at center, var(--project-glow), transparent 70%),
+    linear-gradient(to right, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--border) 55%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px, 24px 24px;
+}
+
+.project-visual > svg{
+  width: clamp(2.5rem, 6vw, 3.5rem);
+  height: auto;
+}
+
+.project-card:nth-child(even) .project-visual{
+  --project-glow: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+}
+
+.project-visual > img{
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.project-content{
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex: 1;
+  gap: .875rem;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.project-heading{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .375rem .625rem;
+}
+
+.project-heading h3{
+  margin: 0;
+  font-size: clamp(1.25rem, 2.25vw, 1.625rem);
+}
+
+.project-status,
+.project-tags li{
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--bg-soft);
+  font-family: var(--font-mono);
+  font-size: .8125rem;
+}
+
+.project-status{
+  padding: .125rem .5rem;
+  color: var(--emphasis);
+}
+
+.project-tags{
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.project-tags li{
+  padding: .25rem .5rem;
+  color: var(--text);
+}
+
+.project-details > summary{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 2.75rem;
+  color: var(--emphasis);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.project-details > summary::-webkit-details-marker{ display: none; }
+
+.project-details > summary::after{
+  content: '';
+  flex: 0 0 .5rem;
+  width: .5rem;
+  height: .5rem;
+  margin-inline-end: .25rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+}
+
+.project-details[open] > summary::after{ transform: rotate(225deg); }
+
+.project-details > summary:hover,
+.project-repository:hover{ text-decoration: underline; }
+
+.project-details > summary:focus-visible{
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: .25rem;
+}
+
+.project-content > .project-details{
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+}
+
+.project-details dl{
+  margin: .5rem 0 0;
+  line-height: 1.55;
+}
+
+.project-details dt{ font-weight: 600; }
+.project-details dt:not(:first-child){ margin-top: .625rem; }
+
+.project-details dd{
+  margin: .25rem 0 0;
+  color: var(--muted);
+}
+
+.project-repository{
+  align-self: flex-start;
+  color: var(--emphasis);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.project-repository:hover{ color: var(--text); }
+
+.projects-academic{
+  margin-top: 1.5rem;
+}
+
+.projects-academic .projects-grid{
+  margin-top: .75rem;
+}
+
+.project-academic{
+  border: 1px solid var(--border);
+  border-radius: .625rem;
+  padding: 1rem;
+}
+
+.project-academic .project-academic-category{
+  margin-bottom: .5rem;
+  color: var(--emphasis);
+  font-size: .875rem;
+}
+
+.project-academic .project-tags{ margin-top: .875rem; }
+
+@media (max-width: 700px){
+  .projects-grid{ grid-template-columns: minmax(0, 1fr); }
 }
 
 .card{
