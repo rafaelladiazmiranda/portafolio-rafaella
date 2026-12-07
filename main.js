@@ -11,25 +11,25 @@ function showCurrentYear() {
 // ==============================
 const themeToggleButton = document.getElementById('themeToggle');
 
-function applyTheme(isDarkMode) {
-  document.documentElement.classList.toggle('dark', isDarkMode);
-  localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
-  themeToggleButton.textContent = isDarkMode ? 'Claro' : 'Oscuro';
-  themeToggleButton.setAttribute('aria-pressed', String(isDarkMode));
-  themeToggleButton.setAttribute('aria-label', isDarkMode ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro');
-}
-
-function loadSavedTheme() {
-  const savedTheme = localStorage.getItem('theme');
-  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const isDarkMode = savedTheme ? savedTheme === 'dark' : prefersDark;
-  applyTheme(isDarkMode);
-}
+const themeColor = document.querySelector('meta[name="theme-color"]');
+const root = document.documentElement;
 
 function toggleTheme() {
-  const isCurrentlyDark = document.documentElement.classList.contains('dark');
-  applyTheme(!isCurrentlyDark);
+  const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+  root.dataset.theme = theme;
+  themeColor.content = getComputedStyle(root).getPropertyValue('--bg').trim();
+  themeToggleButton.setAttribute('aria-pressed', String(theme === 'light'));
+
+  try {
+    localStorage.setItem('theme', theme);
+  } catch {
+    // Keep the selected theme active for this visit.
+  }
 }
+
+themeToggleButton.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+themeToggleButton.addEventListener('click', toggleTheme);
+themeToggleButton.hidden = false;
 
 // ==============================
 // Menú móvil (hamburguesa)
@@ -53,6 +53,7 @@ navToggleButton.addEventListener('click', toggleNav);
 navLinks.querySelectorAll('a').forEach(link => {
   link.addEventListener('click', closeNav);
 });
+root.classList.add('nav-ready');
 
 // ==============================
 // Formulario de contacto (envío AJAX a Formspree)
@@ -93,7 +94,7 @@ if (contactForm) {
 // ==============================
 const revealTargets = document.querySelectorAll('.fade-in-up');
 
-if ('IntersectionObserver' in window && revealTargets.length) {
+if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -104,13 +105,9 @@ if ('IntersectionObserver' in window && revealTargets.length) {
   }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
   revealTargets.forEach(el => revealObserver.observe(el));
-} else {
-  revealTargets.forEach(el => el.classList.add('in-view'));
 }
 
 // ==============================
 // Inicialización
 // ==============================
 showCurrentYear();
-loadSavedTheme();
-themeToggleButton.addEventListener('click', toggleTheme);

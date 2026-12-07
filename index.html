@@ -5,22 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rafaella Eleonor Díaz Miranda | Portafolio</title>
   <meta name="description" content="Portafolio de Rafaella Eleonor Díaz Miranda, estudiante de Ingeniería Civil Informática." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23a85d76'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3ERE%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070D19'/%3E%3Cpath d='M22 21 10 32l12 11m20-22 12 11-12 11m-6-25-8 28' fill='none' stroke='%23818CF8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <meta property="og:title" content="Rafaella Eleonor Díaz Miranda | Portafolio" />
   <meta property="og:description" content="Portafolio de Rafaella Eleonor Díaz Miranda, estudiante de Ingeniería Civil Informática." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="rafaella.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#a85d76" />
+  <meta name="theme-color" content="#070D19" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // Apply the saved theme before the stylesheet and the first paint.
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#F8FAFC';
+      }
+    } catch {
+      // The default dark theme also works when storage is unavailable.
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
-      <a class="brand" href="#inicio">RE</a>
+      <a class="brand" href="#inicio"><span class="brand-symbol">&lt;</span>REDM<span class="brand-symbol">/&gt;</span></a>
 
       <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">
         <span></span><span></span><span></span>
@@ -32,7 +43,15 @@
         <a href="#habilidades">Habilidades</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#contacto">Contacto</a>
-        <button id="themeToggle" class="btn-ghost" type="button">Oscuro</button>
+        <button id="themeToggle" class="btn-ghost" type="button" aria-label="Modo claro" aria-pressed="false" hidden>
+          <svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>
+          </svg>
+          <svg class="theme-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
