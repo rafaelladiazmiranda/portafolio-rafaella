@@ -43,7 +43,7 @@
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#enfoque">Mi enfoque</a>
         <a href="#proyectos">Proyectos</a>
-        <a href="#habilidades">Habilidades</a>
+        <a href="#habilidades">Tecnologías</a>
         <a class="nav-contact" href="#contacto">Contacto</a>
         <button id="themeToggle" class="btn-ghost" type="button" aria-label="Modo claro" aria-pressed="false" hidden>
           <svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
@@ -394,71 +394,98 @@
       </div>
     </section>
 
-    <section id="habilidades" class="section">
-      <div class="container">
-        <h2>Habilidades</h2>
+    <section id="habilidades" class="profile-section" aria-labelledby="stack-title">
+      <div class="profile-inner">
+        <header class="profile-intro">
+          <h2 id="stack-title">Mi stack tecnológico.</h2>
+          <p>Herramientas y conocimientos que me permiten transformar ideas en soluciones.</p>
+        </header>
 
-        <div class="grid skills-grid">
-          <article class="card fade-in-up">
-            <div class="card-icon">💻</div>
-            <h3>Programación</h3>
-            <p>
-              He utilizado C, C++, Java y Python en proyectos académicos y personales,
-              aplicando lógica de programación, algoritmos y estructuras de datos.
-            </p>
-            <div class="chips">
-              <span>C</span>
-              <span>C++</span>
-              <span>Java</span>
-              <span>Python</span>
+        <div class="stack-grid">
+          <article class="profile-card stack-card">
+            <div class="stack-heading">
+              <svg class="stack-category-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></svg>
+              <h3>Lenguajes de programación</h3>
             </div>
+            <ul class="stack-list" role="list">
+              <li><img class="stack-logo" src="assets/stack/python.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>Python</span></li>
+              <li><img class="stack-logo" src="assets/stack/java.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>Java</span></li>
+              <li><img class="stack-logo" src="assets/stack/javascript.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>JavaScript</span></li>
+              <li><img class="stack-logo" src="assets/stack/php.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>PHP</span></li>
+              <li><img class="stack-logo" src="assets/stack/c.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>C</span></li>
+              <li><img class="stack-logo" src="assets/stack/cplusplus.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>C++</span></li>
+            </ul>
           </article>
 
-          <article class="card fade-in-up">
-            <div class="card-icon">🌐</div>
-            <h3>Web, backend y datos</h3>
-            <p>
-              Desarrollo de interfaces web y experiencia con backend, APIs y bases de datos
-              para construir soluciones funcionales de principio a fin.
-            </p>
-            <div class="chips">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JavaScript</span>
-              <span>FastAPI</span>
-              <span>MySQL</span>
-              <span>SQL</span>
+          <article class="profile-card stack-card">
+            <div class="stack-heading">
+              <svg class="stack-category-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h18v14H3zM3 9h18m-14 4h5m-5 3h3m5-3h3v3h-3z"/></svg>
+              <h3>Desarrollo frontend</h3>
             </div>
+            <ul class="stack-list" role="list">
+              <li><img class="stack-logo" src="assets/stack/html5.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>HTML5</span></li>
+              <li><img class="stack-logo" src="assets/stack/css3.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>CSS3</span></li>
+              <li><img class="stack-logo" src="assets/stack/react.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>React</span></li>
+              <li><img class="stack-logo" src="assets/stack/tailwindcss.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>Tailwind CSS</span></li>
+              <li><img class="stack-logo" src="assets/stack/vitejs.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>Vite</span></li>
+            </ul>
           </article>
 
-          <article class="card fade-in-up">
-            <div class="card-icon">🧩</div>
-            <h3>Ingeniería de software y UX</h3>
-            <p>
-              Experiencia académica en requerimientos, historias de usuario, modelado de dominio,
-              mockups, Scrum, levantamiento de necesidades y prototipado de soluciones.
-            </p>
-            <div class="chips">
-              <span>Scrum</span>
-              <span>Requerimientos</span>
-              <span>Modelado</span>
-              <span>UX</span>
+          <article class="profile-card stack-card">
+            <div class="stack-heading">
+              <svg class="stack-category-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h18v7H3zM3 13h18v7H3zM7 7.5h.01M7 16.5h.01M11 7.5h6m-6 9h6"/></svg>
+              <h3>Desarrollo backend</h3>
             </div>
+            <ul class="stack-list" role="list">
+              <li><img class="stack-logo" src="assets/stack/nodejs.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>Node.js</span></li>
+              <li><img class="stack-logo stack-logo-monochrome" src="assets/stack/express.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>Express</span></li>
+              <li><img class="stack-logo" src="assets/stack/fastapi.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>FastAPI</span></li>
+              <li><img class="stack-logo" src="assets/stack/laravel.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>Laravel</span></li>
+            </ul>
           </article>
 
-          <article class="card fade-in-up">
-            <div class="card-icon">🖧</div>
-            <h3>Redes y fundamentos</h3>
-            <p>
-              Conocimientos de comunicación de redes, arquitectura cliente-servidor,
-              latencia y RTT, junto con fundamentos de teoría de la computación.
-            </p>
-            <div class="chips">
-              <span>Redes</span>
-              <span>Cliente-servidor</span>
-              <span>RTT</span>
-              <span>Autómatas</span>
+          <article class="profile-card stack-card">
+            <div class="stack-heading">
+              <svg class="stack-category-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6c0 1.7-3.6 3-8 3S4 7.7 4 6s3.6-3 8-3 8 1.3 8 3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+              <h3>Bases de datos</h3>
             </div>
+            <ul class="stack-list" role="list">
+              <li><svg class="stack-symbol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h18v16H3zM3 9h18m-18 5h18M9 9v11m6-11v11"/></svg><span>SQL</span></li>
+              <li><img class="stack-logo" src="assets/stack/sqlite.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>SQLite</span></li>
+              <li><img class="stack-logo" src="assets/stack/mongodb.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>MongoDB</span></li>
+              <li><img class="stack-logo" src="assets/stack/mysql.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>MySQL</span></li>
+            </ul>
+          </article>
+
+          <article class="profile-card stack-card">
+            <div class="stack-heading">
+              <svg class="stack-category-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 3h6v5H9zM3 16h6v5H3zm12 0h6v5h-6zM12 8v4m-6 4v-4h12v4"/></svg>
+              <h3>Ingeniería de software</h3>
+            </div>
+            <ul class="stack-list" role="list">
+              <li><svg class="stack-symbol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3h8v7H8zM3 14h7v7H3zm11 0h7v7h-7zM12 10v2m-6 2v-2h12v2"/></svg><span>UML</span></li>
+              <li><svg class="stack-symbol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm7-3 6 6-6 6-6-6m12 0h3"/></svg><span>BPMN</span></li>
+              <li><svg class="stack-symbol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h4"/></svg><span>Ingeniería de requisitos</span></li>
+              <li><svg class="stack-symbol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l8 3v5c0 4-3 7-8 10-5-3-8-6-8-10V6l8-3Zm-4 9 3 3 5-5"/></svg><span>Quality Assurance (QA)</span></li>
+              <li><svg class="stack-symbol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 8a8 8 0 0 0-13-2L3 9m0-5v5h5m-3 7a8 8 0 0 0 13 2l3-3m0 5v-5h-5"/></svg><span>Metodologías ágiles</span></li>
+              <li><svg class="stack-symbol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 6a7 7 0 1 1-2 9m-1-5V5h5m-1 7 3 3 5-5"/></svg><span>Scrum</span></li>
+              <li><svg class="stack-symbol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM4 19v-2a4 4 0 0 1 4-4h3m4-1 6 4-3 1-1 3-2-8Z"/></svg><span>UX</span></li>
+              <li><svg class="stack-symbol" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 3h8v5H8zM3 16h7v5H3zm11 0h7v5h-7zM12 8v4m-5.5 4v-4h11v4"/></svg><span>Modelado de dominio</span></li>
+            </ul>
+          </article>
+
+          <article class="profile-card stack-card">
+            <div class="stack-heading">
+              <svg class="stack-category-icon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 7V4h8v3M3 7h18v13H3zM3 12h18m-11-1h4v3h-4z"/></svg>
+              <h3>Herramientas de desarrollo</h3>
+            </div>
+            <ul class="stack-list" role="list">
+              <li><img class="stack-logo" src="assets/stack/git.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>Git</span></li>
+              <li><img class="stack-logo stack-logo-monochrome" src="assets/stack/github.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>GitHub</span></li>
+              <li><img class="stack-logo" src="assets/stack/vscode.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>Visual Studio Code</span></li>
+              <li><img class="stack-logo" src="assets/stack/swagger.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>Swagger</span></li>
+              <li><img class="stack-logo" src="assets/stack/postman.svg" alt="" width="20" height="20" loading="lazy" decoding="async"><span>Postman</span></li>
+            </ul>
           </article>
         </div>
       </div>
