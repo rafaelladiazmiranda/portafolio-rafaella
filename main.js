@@ -2,8 +2,10 @@
 // Año actual en el footer
 // ==============================
 function showCurrentYear() {
-  const yearSpan = document.getElementById('year');
-  yearSpan.textContent = new Date().getFullYear();
+  const year = document.getElementById('year');
+  const currentYear = String(new Date().getFullYear());
+  year.textContent = currentYear;
+  year.dateTime = currentYear;
 }
 
 // ==============================
@@ -135,29 +137,38 @@ updateActiveSection();
 const contactForm = document.getElementById('contactForm');
 const formStatus = document.getElementById('formStatus');
 
-if (contactForm) {
+if (contactForm && 'fetch' in window && 'AbortController' in window) {
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+
   contactForm.addEventListener('submit', async (event) => {
     event.preventDefault();
-    const submitButton = contactForm.querySelector('button[type="submit"]');
+    if (submitButton.disabled) return;
+
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
     submitButton.disabled = true;
-    formStatus.textContent = 'Enviando…';
+    formStatus.textContent = 'Enviando mensaje…';
 
     try {
       const response = await fetch(contactForm.action, {
-        method: 'POST',
+        method: contactForm.method.toUpperCase(),
         body: new FormData(contactForm),
-        headers: { 'Accept': 'application/json' }
+        headers: { Accept: 'application/json' },
+        signal: controller.signal
       });
 
       if (response.ok) {
-        formStatus.textContent = '¡Mensaje enviado! Te responderé a través del correo que ingresaste.';
         contactForm.reset();
+        formStatus.textContent = '¡Mensaje enviado! Te responderé al correo que indicaste.';
       } else {
-        formStatus.textContent = 'No se pudo enviar el mensaje. Intenta de nuevo o escríbeme directo al correo.';
+        formStatus.textContent = 'No se pudo enviar el mensaje. Puedes intentarlo de nuevo o escribirme por correo.';
       }
-    } catch (error) {
-      formStatus.textContent = 'No se pudo enviar el mensaje. Revisa tu conexión e intenta de nuevo.';
+    } catch {
+      formStatus.textContent = controller.signal.aborted
+        ? 'No se pudo confirmar el envío a tiempo. Si necesitas contactarme ahora, puedes escribirme por correo.'
+        : 'Hubo un problema de conexión. Revisa tu conexión e intenta de nuevo.';
     } finally {
+      window.clearTimeout(timeout);
       submitButton.disabled = false;
     }
   });
