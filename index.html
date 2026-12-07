@@ -60,6 +60,7 @@
 
   <main id="contenido" tabindex="-1">
     <section id="inicio" class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-particles" aria-hidden="true" hidden></canvas>
       <div class="hero-inner">
         <div class="hero-copy">
           <p class="hero-label">ESTUDIANTE DE INGENIERÍA CIVIL INFORMÁTICA</p>
@@ -108,6 +109,10 @@
           <span class="hero-crosshair" aria-hidden="true">+</span>
         </div>
       </div>
+      <button class="hero-motion" type="button" aria-label="Pausar animaciones ambientales" aria-pressed="false" title="Pausar o reanudar animaciones ambientales" hidden>
+        <svg class="motion-pause" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M9 5v14m6-14v14"/></svg>
+        <svg class="motion-play" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 11 7-11 7z"/></svg>
+      </button>
     </section>
 
     <section id="sobre-mi" class="profile-section" aria-labelledby="about-title">
@@ -394,6 +399,14 @@
       </div>
     </section>
 
+    <dialog class="project-dialog" aria-labelledby="project-dialog-title">
+      <header class="project-dialog-header">
+        <h2 id="project-dialog-title"></h2>
+        <button class="btn-outline project-dialog-close" type="button" autofocus>Cerrar</button>
+      </header>
+      <div class="project-dialog-body" role="region" aria-label="Detalles del proyecto" tabindex="0"></div>
+    </dialog>
+
     <section id="habilidades" class="profile-section" aria-labelledby="stack-title">
       <div class="profile-inner">
         <header class="profile-intro">
@@ -607,5 +620,6 @@
   </footer>
 
   <script src="main.js" defer></script>
+  <script src="effects.js" defer></script>
 </body>
 </html>

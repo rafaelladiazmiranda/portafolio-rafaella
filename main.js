@@ -131,6 +131,67 @@ window.addEventListener('pageshow', scheduleActiveSection);
 window.addEventListener('hashchange', scheduleActiveSection);
 updateActiveSection();
 
+const projectDialog = document.querySelector('.project-dialog');
+
+if (projectDialog && typeof projectDialog.showModal === 'function') {
+  const dialogTitle = projectDialog.querySelector('h2');
+  const dialogBody = projectDialog.querySelector('.project-dialog-body');
+  const closeButton = projectDialog.querySelector('.project-dialog-close');
+  let activeProject = null;
+  let backdropPressed = false;
+
+  document.querySelectorAll('.project-card').forEach(card => {
+    const title = card.querySelector('h3').textContent.trim();
+    const details = card.querySelector('.project-details');
+    const content = details.querySelector('dl');
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'project-action';
+    trigger.textContent = details.querySelector('summary').textContent.trim();
+    trigger.setAttribute('aria-label', `${trigger.textContent}: ${title}`);
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.addEventListener('click', () => {
+      if (activeProject) return;
+      activeProject = { details, content, trigger };
+      dialogTitle.textContent = title;
+      dialogBody.replaceChildren(content);
+      projectDialog.showModal();
+      dialogBody.scrollTop = 0;
+    });
+    details.before(trigger);
+    details.hidden = true;
+  });
+
+  function isBackdrop(event) {
+    if (event.target !== projectDialog) return false;
+    const bounds = projectDialog.getBoundingClientRect();
+    return event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom;
+  }
+
+  closeButton.addEventListener('click', () => projectDialog.close());
+  projectDialog.addEventListener('pointerdown', event => {
+    backdropPressed = isBackdrop(event);
+  });
+  projectDialog.addEventListener('click', event => {
+    if (backdropPressed && isBackdrop(event)) projectDialog.close();
+    backdropPressed = false;
+  });
+  for (const type of ['wheel', 'touchmove']) {
+    projectDialog.addEventListener(type, event => {
+      if (!dialogBody.contains(event.target)) event.preventDefault();
+    }, { passive: false });
+  }
+  projectDialog.addEventListener('close', () => {
+    if (!activeProject) return;
+    const { details, content, trigger } = activeProject;
+    details.append(content);
+    activeProject = null;
+    backdropPressed = false;
+    trigger.focus({ preventScroll: true });
+  });
+}
+
 // ==============================
 // Formulario de contacto (envío AJAX a Formspree)
 // ==============================
@@ -172,24 +233,6 @@ if (contactForm && 'fetch' in window && 'AbortController' in window) {
       submitButton.disabled = false;
     }
   });
-}
-
-// ==============================
-// Animación de aparición al hacer scroll
-// ==============================
-const revealTargets = document.querySelectorAll('.fade-in-up');
-
-if ('IntersectionObserver' in window && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in-view');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
-  revealTargets.forEach(el => revealObserver.observe(el));
 }
 
 // ==============================
