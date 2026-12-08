@@ -13,7 +13,7 @@ El sitio ofrece diseño adaptable, navegación con sección activa, tema oscuro 
 | `main.js` | Tema, navegación, sección activa, diálogo, formulario y año del pie |
 | `effects.js` | Partículas, iluminación, profundidad, revelado y control de movimiento |
 | `rafaella.jpg` | Retrato y vista previa para compartir |
-| `CV_Rafaella_Diaz_Miranda.pdf` | Currículum enlazado desde el hero |
+| `CV_Rafaella_Diaz_Miranda_REDM.pdf` | Currículum enlazado desde el hero |
 | `assets/stack/` | SVG locales de tecnologías y aviso MIT incluido |
 | `README.md` | Ejecución, mantenimiento, personalización y verificación |
 | `.gitignore` | Exclusiones de archivos locales |
