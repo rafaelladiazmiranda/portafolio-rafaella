@@ -1,13 +1,29 @@
+// Coordina las partículas y los estados fx-* de styles.css según el movimiento y el puntero.
 (() => {
-  if (!('IntersectionObserver' in window)) return;
+  if (typeof window.matchMedia !== 'function' || typeof window.requestAnimationFrame !== 'function') return;
+
+  // Ajusta densidad, resolución e interacción del Canvas sin tocar el ciclo de animación.
+  const MAX_PIXEL_RATIO = 1.5;
+  const MAX_CANVAS_WIDTH = 1600;
+  const MAX_CANVAS_HEIGHT = 1100;
+  const MOBILE_FRAME_INTERVAL_MS = 32;
+  const REFERENCE_FRAME_INTERVAL_MS = 16.7;
+  const POINTER_RADIUS = 100;
+  const FINE_PARTICLES = { min: 16, max: 42, spacing: 32, connectionRadius: 112 };
+  const COARSE_PARTICLES = { min: 9, max: 18, spacing: 38, connectionRadius: 88 };
+  const HERO_TILT_DEGREES = 3.5;
+  const CARD_TILT_DEGREES = 5;
+  const REVEAL_THRESHOLD = .08;
 
   const root = document.documentElement;
   const hero = document.querySelector('.hero');
-  const canvas = hero.querySelector('.hero-particles');
-  const pauseButton = hero.querySelector('.hero-motion');
+  const canvas = hero?.querySelector('.hero-particles');
+  const pauseButton = hero?.querySelector('.hero-motion');
   const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-  const context = canvas.getContext('2d');
+  const context = canvas?.getContext?.('2d');
+  const canObserveIntersections = 'IntersectionObserver' in window;
+  const canRenderParticles = Boolean(context) && canObserveIntersections;
   let heroVisible = false;
   let userPaused = false;
   let particleFrame = 0;
@@ -15,17 +31,21 @@
   let width = 0;
   let height = 0;
   let particles = [];
-  let colors = [];
+  let particleColors = [];
   let pointer = null;
 
+  // Canvas. Las posiciones usan píxeles CSS aunque el mapa de bits tenga otra escala.
   function animateParticles(now) {
     particleFrame = requestAnimationFrame(animateParticles);
     const elapsed = now - lastFrame;
-    if (!finePointer.matches && elapsed < 32) return;
-    const step = Math.min(elapsed / 16.7, 2);
+    if (!finePointer.matches && elapsed < MOBILE_FRAME_INTERVAL_MS) return;
+    const step = Math.min(elapsed / REFERENCE_FRAME_INTERVAL_MS, 2);
     lastFrame = now;
-    context.clearRect(0, 0, width, height);
+    updateParticles(now, step);
+    drawParticles();
+  }
 
+  function updateParticles(now, step) {
     for (const particle of particles) {
       particle.x += (particle.vx + Math.sin(now / 2400 + particle.phase) * .035) * step;
       particle.y += particle.vy * step;
@@ -33,8 +53,8 @@
         const dx = particle.x - pointer.x;
         const dy = particle.y - pointer.y;
         const distance = Math.hypot(dx, dy);
-        if (distance > 0 && distance < 100) {
-          const force = (1 - distance / 100) * .32 * step / distance;
+        if (distance > 0 && distance < POINTER_RADIUS) {
+          const force = (1 - distance / POINTER_RADIUS) * .32 * step / distance;
           particle.x += dx * force;
           particle.y += dy * force;
         }
@@ -44,35 +64,81 @@
       particle.x = Math.max(0, Math.min(width, particle.x));
       particle.y = Math.max(0, Math.min(height, particle.y));
     }
+  }
 
-    const reach = finePointer.matches ? 112 : 88;
+  function drawParticles() {
+    const { connectionRadius } = particleSettings();
+    const connectionRadiusSquared = connectionRadius ** 2;
+    context.clearRect(0, 0, width, height);
     context.lineWidth = .65;
-    context.strokeStyle = colors[0];
-    for (let i = 0; i < particles.length; i++) {
-      const a = particles[i];
-      for (let j = i + 1; j < particles.length; j++) {
-        const b = particles[j];
-        const distance = (a.x - b.x) ** 2 + (a.y - b.y) ** 2;
-        if (distance >= reach ** 2) continue;
-        context.globalAlpha = .31 * (1 - distance / reach ** 2);
+    context.strokeStyle = particleColors[0];
+    for (let index = 0; index < particles.length; index++) {
+      const particle = particles[index];
+      for (let nextIndex = index + 1; nextIndex < particles.length; nextIndex++) {
+        const neighbor = particles[nextIndex];
+        const distance = (particle.x - neighbor.x) ** 2 + (particle.y - neighbor.y) ** 2;
+        if (distance >= connectionRadiusSquared) continue;
+        context.globalAlpha = .31 * (1 - distance / connectionRadiusSquared);
         context.beginPath();
-        context.moveTo(a.x, a.y);
-        context.lineTo(b.x, b.y);
+        context.moveTo(particle.x, particle.y);
+        context.lineTo(neighbor.x, neighbor.y);
         context.stroke();
       }
       context.globalAlpha = .55;
-      context.fillStyle = colors[i % colors.length];
+      context.fillStyle = particleColors[index % particleColors.length];
       context.beginPath();
-      context.arc(a.x, a.y, a.radius, 0, 2 * Math.PI);
+      context.arc(particle.x, particle.y, particle.radius, 0, 2 * Math.PI);
       context.fill();
     }
   }
 
+  function particleSettings() {
+    return finePointer.matches ? FINE_PARTICLES : COARSE_PARTICLES;
+  }
+
+  function createParticles(nextWidth, nextHeight) {
+    const { min, max, spacing } = particleSettings();
+    const count = Math.min(max, Math.max(min, Math.round(nextWidth / spacing)));
+    return Array.from({ length: count }, (_, index) => {
+      const previousParticle = particles[index];
+      return {
+        x: previousParticle && width ? previousParticle.x / width * nextWidth : Math.random() * nextWidth,
+        y: previousParticle && height ? previousParticle.y / height * nextHeight : Math.random() * nextHeight,
+        vx: (Math.random() - .5) * .25,
+        vy: (Math.random() - .5) * .19,
+        phase: Math.random() * 6.28,
+        radius: .75 + Math.random() * .7
+      };
+    });
+  }
+
+  function resizeCanvas() {
+    if (!canRenderParticles) return;
+    const bounds = hero.getBoundingClientRect();
+    const nextWidth = Math.round(bounds.width);
+    const nextHeight = Math.round(bounds.height);
+    if (!nextWidth || !nextHeight) return;
+    const scale = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO, MAX_CANVAS_WIDTH / nextWidth, MAX_CANVAS_HEIGHT / nextHeight);
+    canvas.width = Math.max(1, Math.floor(nextWidth * scale));
+    canvas.height = Math.max(1, Math.floor(nextHeight * scale));
+    context.setTransform(canvas.width / nextWidth, 0, 0, canvas.height / nextHeight, 0, 0);
+    particles = createParticles(nextWidth, nextHeight);
+    width = nextWidth;
+    height = nextHeight;
+    updateAmbient();
+  }
+
+  function readPalette() {
+    const theme = getComputedStyle(root);
+    particleColors = ['--emphasis', '--accent'].map(name => theme.getPropertyValue(name).trim());
+  }
+
   function updateAmbient() {
+    if (!hero) return;
     const running = heroVisible && motion.matches && !document.hidden && !userPaused;
     hero.classList.toggle('fx-ambient-playing', running);
-    pauseButton.hidden = !motion.matches;
-    canvas.hidden = !motion.matches || !context;
+    if (pauseButton) pauseButton.hidden = !motion.matches || !canObserveIntersections;
+    if (canvas) canvas.hidden = !motion.matches || !canRenderParticles;
 
     if (running && width && height && !particleFrame) {
       lastFrame = performance.now();
@@ -84,39 +150,15 @@
     }
   }
 
-  function resizeCanvas() {
-    if (!context) return;
-    const bounds = hero.getBoundingClientRect();
-    const nextWidth = Math.round(bounds.width);
-    const nextHeight = Math.round(bounds.height);
-    if (!nextWidth || !nextHeight) return;
-    const scale = Math.min(window.devicePixelRatio || 1, 1.5, 1600 / nextWidth, 1100 / nextHeight);
-    canvas.width = Math.max(1, Math.floor(nextWidth * scale));
-    canvas.height = Math.max(1, Math.floor(nextHeight * scale));
-    context.setTransform(canvas.width / nextWidth, 0, 0, canvas.height / nextHeight, 0, 0);
-    const count = finePointer.matches
-      ? Math.min(42, Math.max(16, Math.round(nextWidth / 32)))
-      : Math.min(18, Math.max(9, Math.round(nextWidth / 38)));
-    particles = Array.from({ length: count }, (_, i) => ({
-      x: particles[i] && width ? particles[i].x / width * nextWidth : Math.random() * nextWidth,
-      y: particles[i] && height ? particles[i].y / height * nextHeight : Math.random() * nextHeight,
-      vx: (Math.random() - .5) * .25,
-      vy: (Math.random() - .5) * .19,
-      phase: Math.random() * 6.28,
-      radius: .75 + Math.random() * .7
-    }));
-    width = nextWidth;
-    height = nextHeight;
-    updateAmbient();
-  }
-
-  function readPalette() {
-    const theme = getComputedStyle(root);
-    colors = ['--emphasis', '--accent'].map(name => theme.getPropertyValue(name).trim());
-  }
-
-  function attachPointer(surface, maxTilt, canTrack = () => true) {
-    let sample;
+  /**
+   * Puntero. Actualiza la luz y la profundidad del hero o de una tarjeta una vez por cuadro.
+   * @param {HTMLElement} surface Elemento que recibe el efecto.
+   * @param {number} maxTilt Amplitud del cálculo de inclinación, en grados.
+   * @param {(event: PointerEvent) => boolean} canTrack Determina si la superficie admite el efecto.
+   * @returns {() => void} Restablece el efecto y cancela el cuadro pendiente.
+   */
+  function attachPointer(surface, maxTilt, canTrack) {
+    let sample = null;
     let frame = 0;
     function reset() {
       cancelAnimationFrame(frame);
@@ -136,6 +178,7 @@
       frame = requestAnimationFrame(() => {
         frame = 0;
         const bounds = surface.getBoundingClientRect();
+        if (!bounds.width || !bounds.height) return;
         const x = Math.max(0, Math.min(1, (sample.clientX - bounds.left) / bounds.width));
         const y = Math.max(0, Math.min(1, (sample.clientY - bounds.top) / bounds.height));
         surface.style.setProperty('--fx-x', `${x * 100}%`);
@@ -152,77 +195,101 @@
     return reset;
   }
 
-  const resetPointers = [
-    attachPointer(hero, 3.5, () => !userPaused && heroVisible),
-    ...Array.from(document.querySelectorAll('.project-card'), card => {
+  function initializeCardPointers() {
+    return Array.from(document.querySelectorAll('.project-card'), card => {
       const details = card.querySelector('details');
-      const reset = attachPointer(card, 5, event => !details.open && !event.target.closest('summary, button, a'));
-      details.addEventListener('toggle', reset);
+      const reset = attachPointer(card, CARD_TILT_DEGREES, event => !details?.open && !event.target.closest('summary, button, a'));
+      details?.addEventListener('toggle', reset);
       card.addEventListener('focusin', reset);
       return reset;
-    })
-  ];
+    });
+  }
 
-  pauseButton.addEventListener('click', () => {
-    userPaused = !userPaused;
-    pauseButton.setAttribute('aria-pressed', String(userPaused));
-    if (userPaused) resetPointers[0]();
-    updateAmbient();
-  });
+  // Revelado. Interrumpir al recibir foco evita ocultar temporalmente un control activo.
+  function initializeReveal() {
+    if (!canObserveIntersections) return;
+    const reveal = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const target = entry.target;
+        reveal.unobserve(target);
+        if (!motion.matches || target.matches(':focus-within')) continue;
 
-  const heroObserver = new IntersectionObserver(([entry]) => {
-    heroVisible = entry.isIntersecting;
-    if (!heroVisible) resetPointers[0]();
-    updateAmbient();
-  });
-  heroObserver.observe(hero);
+        const finish = () => {
+          target.classList.remove('fx-revealed');
+          target.removeEventListener('animationend', finish);
+          target.removeEventListener('animationcancel', finish);
+          target.removeEventListener('focusin', finish);
+        };
+        target.classList.add('fx-revealed');
+        target.addEventListener('animationend', finish);
+        target.addEventListener('animationcancel', finish);
+        target.addEventListener('focusin', finish);
+      }
+    }, { threshold: REVEAL_THRESHOLD });
+    document.querySelectorAll('.profile-intro, .about-fact, .approach-step, .project-card, .stack-card, .contact-form').forEach(target => reveal.observe(target));
+  }
 
-  const reveal = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const target = entry.target;
-      reveal.unobserve(target);
-      if (!motion.matches || target.matches(':focus-within')) continue;
+  // Hero. La pausa ambiental también se aplica cuando no hay Canvas disponible.
+  function initializeHero() {
+    if (!hero) return;
+    const resetPointer = attachPointer(hero, HERO_TILT_DEGREES, () => !userPaused && (!canObserveIntersections || heroVisible));
 
-      const finish = () => {
-        target.classList.remove('fx-revealed');
-        target.removeEventListener('animationend', finish);
-        target.removeEventListener('animationcancel', finish);
-        target.removeEventListener('focusin', finish);
-      };
-      target.classList.add('fx-revealed');
-      target.addEventListener('animationend', finish);
-      target.addEventListener('animationcancel', finish);
-      target.addEventListener('focusin', finish);
+    pauseButton?.addEventListener('click', () => {
+      userPaused = !userPaused;
+      pauseButton.setAttribute('aria-pressed', String(userPaused));
+      if (userPaused) resetPointer();
+      updateAmbient();
+    });
+
+    if (canObserveIntersections) {
+      new IntersectionObserver(([entry]) => {
+        heroVisible = entry.isIntersecting;
+        if (!heroVisible) resetPointer();
+        updateAmbient();
+      }).observe(hero);
     }
-  }, { threshold: .08 });
-  document.querySelectorAll('.profile-intro, .about-fact, .approach-step, .project-card, .stack-card, .contact-form').forEach(target => reveal.observe(target));
 
-  const syncPreferences = () => {
-    resetPointers.forEach(reset => reset());
-    if (!motion.matches) hero.classList.remove('fx-intro');
+    if (canRenderParticles) {
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(resizeCanvas).observe(hero);
+      } else {
+        window.addEventListener('resize', resizeCanvas, { passive: true });
+      }
+      if ('MutationObserver' in window) {
+        new MutationObserver(readPalette).observe(root, { attributeFilter: ['data-theme'] });
+      }
+      readPalette();
+      resizeCanvas();
+    }
+
     updateAmbient();
-  };
+    return resetPointer;
+  }
+
+  const resetHeroPointer = initializeHero();
+  const resetCardPointers = initializeCardPointers();
+  initializeReveal();
+
+  function syncPreferences() {
+    resetHeroPointer?.();
+    resetCardPointers.forEach(reset => reset());
+    if (!motion.matches) hero?.classList.remove('fx-intro');
+    updateAmbient();
+  }
+
   document.addEventListener('visibilitychange', syncPreferences);
   motion.addEventListener('change', syncPreferences);
   finePointer.addEventListener('change', () => {
     syncPreferences();
     resizeCanvas();
   });
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(resizeCanvas).observe(hero);
-  } else {
-    window.addEventListener('resize', resizeCanvas, { passive: true });
-  }
-  new MutationObserver(readPalette).observe(root, { attributeFilter: ['data-theme'] });
 
-  readPalette();
-  resizeCanvas();
-  updateAmbient();
   root.classList.add('fx-ready');
-  if (motion.matches && window.scrollY < hero.offsetTop + hero.offsetHeight) {
+  const heroLabel = hero?.querySelector('.hero-label');
+  if (heroLabel && motion.matches && window.scrollY < hero.offsetTop + hero.offsetHeight) {
     hero.classList.add('fx-intro');
-    hero.querySelector('.hero-label').addEventListener('animationend', () => {
+    heroLabel.addEventListener('animationend', () => {
       hero.classList.remove('fx-intro');
     }, { once: true });
   }

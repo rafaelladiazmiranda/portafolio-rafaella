@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="es">
 <head>
+  <!-- Metadatos y SEO. Revisa canonical, og:url y las imágenes sociales al cambiar de dominio o retrato. -->
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Rafaella Eleonor Díaz Miranda | Portafolio</title>
   <meta name="description" content="Portafolio de Rafaella Eleonor Díaz Miranda, estudiante de Ingeniería Civil Informática." />
+  <!-- Favicon. El SVG está codificado en la URL; también admite una ruta relativa a un SVG local. -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070D19'/%3E%3Cpath d='M22 21 10 32l12 11m20-22 12 11-12 11m-6-25-8 28' fill='none' stroke='%23818CF8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="canonical" href="https://rafaelladiazmiranda.github.io/portafolio-rafaella/">
   <meta property="og:title" content="Rafaella Eleonor Díaz Miranda | Portafolio" />
@@ -23,15 +25,15 @@
   <meta name="theme-color" content="#070D19">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Tema inicial. Sincroniza theme-color y el color de este script con --bg en cada tema. -->
   <script>
-    // Apply the saved theme before the stylesheet and the first paint.
     try {
       if (localStorage.getItem('theme') === 'light') {
         document.documentElement.dataset.theme = 'light';
         document.querySelector('meta[name="theme-color"]').content = '#F8FAFC';
       }
     } catch {
-      // The default dark theme also works when storage is unavailable.
+      // El tema oscuro sigue disponible cuando el almacenamiento está restringido.
     }
   </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
@@ -39,6 +41,7 @@
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+  <!-- Navegación. Conserva la correspondencia y el orden entre las anclas del menú y las secciones. -->
   <header class="navbar">
     <div class="nav-inner">
       <a class="brand" href="#inicio"><span class="brand-symbol">&lt;</span>REDM<span class="brand-symbol">/&gt;</span></a>
@@ -71,6 +74,7 @@
   </header>
 
   <main id="contenido" tabindex="-1">
+    <!-- Hero. Personaliza el nombre, la presentación, las redes, la fotografía y el enlace al CV. -->
     <section id="inicio" class="hero" aria-labelledby="hero-title">
       <canvas class="hero-particles" aria-hidden="true" hidden></canvas>
       <div class="hero-inner">
@@ -127,6 +131,7 @@
       </button>
     </section>
 
+    <!-- Sobre mí. Edita aquí la biografía, la formación y la experiencia. -->
     <section id="sobre-mi" class="profile-section" aria-labelledby="about-title">
       <div class="profile-inner about-layout">
         <div class="profile-intro">
@@ -158,6 +163,7 @@
       </div>
     </section>
 
+    <!-- Mi enfoque -->
     <section id="enfoque" class="profile-section" aria-labelledby="approach-title">
       <div class="profile-inner">
         <header class="profile-intro">
@@ -190,6 +196,7 @@
       </div>
     </section>
 
+    <!-- Proyectos. Conserva los IDs únicos y el details con summary y dl de cada tarjeta destacada. -->
     <section id="proyectos" class="profile-section" aria-labelledby="projects-title">
       <div class="profile-inner">
         <header class="profile-intro">
@@ -381,6 +388,7 @@
           </article>
         </div>
 
+        <!-- Proyectos académicos -->
         <details class="profile-card project-details projects-academic">
           <summary>Proyectos académicos adicionales</summary>
           <div class="projects-grid">
@@ -411,6 +419,7 @@
       </div>
     </section>
 
+    <!-- Diálogo de proyectos. Comparte el contenido de los details; main.js lo reintegra al cerrar. -->
     <dialog class="project-dialog" aria-labelledby="project-dialog-title">
       <header class="project-dialog-header">
         <h2 id="project-dialog-title"></h2>
@@ -419,6 +428,7 @@
       <div class="project-dialog-body" role="region" aria-label="Detalles del proyecto" tabindex="0"></div>
     </dialog>
 
+    <!-- Stack tecnológico. Añade cada tecnología a su categoría y guarda su SVG en assets/stack. -->
     <section id="habilidades" class="profile-section" aria-labelledby="stack-title">
       <div class="profile-inner">
         <header class="profile-intro">
@@ -516,6 +526,7 @@
       </div>
     </section>
 
+    <!-- Contacto. Actualiza los canales, la ubicación y el destinatario del formulario al personalizar. -->
     <section id="contacto" class="profile-section" aria-labelledby="contact-title">
       <div class="profile-inner contact-layout">
         <div class="contact-info">
@@ -565,6 +576,7 @@
           </ul>
         </div>
 
+        <!-- Formulario. El action sirve también sin JavaScript. Conserva los nombres de campos y el honeypot. -->
         <form id="contactForm" class="profile-card contact-form" action="https://formspree.io/f/xbdpkjla" method="post">
           <input type="hidden" name="_subject" value="Nuevo mensaje desde tu portafolio">
           <div class="form-honeypot" hidden>
@@ -598,6 +610,7 @@
     </section>
   </main>
 
+  <!-- Footer. Repite la marca, los enlaces sociales y el correo de las secciones anteriores. -->
   <footer class="footer">
     <div class="profile-inner">
       <div class="footer-top">
