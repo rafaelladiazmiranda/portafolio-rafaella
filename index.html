@@ -6,12 +6,21 @@
   <title>Rafaella Eleonor Díaz Miranda | Portafolio</title>
   <meta name="description" content="Portafolio de Rafaella Eleonor Díaz Miranda, estudiante de Ingeniería Civil Informática." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070D19'/%3E%3Cpath d='M22 21 10 32l12 11m20-22 12 11-12 11m-6-25-8 28' fill='none' stroke='%23818CF8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://rafaelladiazmiranda.github.io/portafolio-rafaella/">
   <meta property="og:title" content="Rafaella Eleonor Díaz Miranda | Portafolio" />
   <meta property="og:description" content="Portafolio de Rafaella Eleonor Díaz Miranda, estudiante de Ingeniería Civil Informática." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="rafaella.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#070D19" />
+  <meta property="og:url" content="https://rafaelladiazmiranda.github.io/portafolio-rafaella/">
+  <meta property="og:site_name" content="Rafaella Díaz | Portafolio">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:image" content="https://rafaelladiazmiranda.github.io/portafolio-rafaella/rafaella.jpg">
+  <meta property="og:image:alt" content="Retrato de Rafaella Díaz Miranda">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="800">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rafaelladiazmiranda.github.io/portafolio-rafaella/rafaella.jpg">
+  <meta name="twitter:image:alt" content="Retrato de Rafaella Díaz Miranda">
+  <meta name="theme-color" content="#070D19">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script>
@@ -34,17 +43,16 @@
     <div class="nav-inner">
       <a class="brand" href="#inicio"><span class="brand-symbol">&lt;</span>REDM<span class="brand-symbol">/&gt;</span></a>
 
-      <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">
-        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-      </button>
-
-      <nav id="navLinks" class="nav-links" aria-label="Navegaci?n principal">
+      <nav id="navLinks" class="nav-links" aria-label="Navegación principal">
         <a href="#inicio">Inicio</a>
         <a href="#sobre-mi">Sobre mí</a>
         <a href="#enfoque">Mi enfoque</a>
         <a href="#proyectos">Proyectos</a>
         <a href="#habilidades">Tecnologías</a>
         <a class="nav-contact" href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-controls">
         <button id="themeToggle" class="btn-ghost" type="button" aria-label="Modo claro" aria-pressed="false" hidden>
           <svg class="theme-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
             <path d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z"/>
@@ -54,7 +62,11 @@
             <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
           </svg>
         </button>
-      </nav>
+
+        <button id="navToggle" class="nav-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Abrir menú">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -555,6 +567,10 @@
 
         <form id="contactForm" class="profile-card contact-form" action="https://formspree.io/f/xbdpkjla" method="post">
           <input type="hidden" name="_subject" value="Nuevo mensaje desde tu portafolio">
+          <div class="form-honeypot" hidden>
+            <label for="contact-gotcha">No completar este campo</label>
+            <input id="contact-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
 
           <label for="contact-name">
             Nombre
@@ -576,6 +592,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg>
           </button>
           <p id="formStatus" class="contact-status" role="status" aria-atomic="true"></p>
+          <p class="contact-privacy">Los datos ingresados se utilizarán para responder a tu mensaje. El envío se procesa mediante Formspree.</p>
         </form>
       </div>
     </section>

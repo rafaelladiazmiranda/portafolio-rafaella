@@ -1,0 +1,22 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores e IDEs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*~
+
+# Archivos temporales
+*.tmp
+*.log
+*.bak
+
+# Entornos locales y dependencias (no forman parte del sitio publicado)
+.env
+.env.*
+node_modules/

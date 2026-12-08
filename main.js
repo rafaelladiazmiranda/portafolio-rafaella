@@ -49,7 +49,7 @@ function setNavOpen(open) {
   navLinks.classList.toggle('open', open);
   navLinks.inert = mobileNav.matches && !open;
   navToggleButton.setAttribute('aria-expanded', String(open));
-  navToggleButton.setAttribute('aria-label', open ? 'Cerrar men?' : 'Abrir men?');
+  navToggleButton.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
 }
 
 navToggleButton.addEventListener('click', () => {
