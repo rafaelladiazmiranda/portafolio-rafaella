@@ -137,6 +137,8 @@ Añade un elemento a `.stack-list` dentro de la categoría correspondiente. El t
 
 ## Despliegue en GitHub Pages
 
+Antes de publicar cambios en `styles.css`, `main.js` o `effects.js`, sustituye el valor de `v` en las tres referencias de `index.html` por un identificador nuevo y común, como el SHA corto del commit que contiene los recursos actualizados. Las URLs nuevas hacen que el navegador solicite los archivos de esa publicación.
+
 Cuando corresponda publicar, en la configuración de **Pages** elige la publicación desde una rama, selecciona la rama que contiene el sitio y la carpeta raíz `/`. `index.html` debe estar en esa raíz. Conserva las rutas de CSS, JavaScript e imágenes como relativas para que funcionen en `https://USUARIO.github.io/REPOSITORIO/`. Comprueba que la URL canónica y la vista previa social usen el destino real. [Configuración de la fuente de publicación en GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Recursos externos, licencias y limitaciones
